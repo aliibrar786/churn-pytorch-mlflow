@@ -93,7 +93,18 @@ def main():
         else:
             st.success("Prediction: customer likely stays.")
         st.caption("This is a model estimate, not a certainty. Classification threshold: 0.50.")
+        result = pd.DataFrame([{
+            **customer,
+            "Churn Probability": round(probability, 4),
+            "Prediction": "Churn" if probability >= 0.5 else "Stay"
+        }])
 
+        st.download_button(
+            label="Download Prediction Report",
+            data=result.to_csv(index=False),
+            file_name="churn_prediction_report.csv",
+            mime="text/csv"
+        )
 
 if __name__ == "__main__":
     main()
