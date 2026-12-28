@@ -1,16 +1,18 @@
-"""model.py  |  Owner: Asjad  |  Deadline: Sat 26 Dec, 9:00 PM
-
-Interface:
-    ChurnNet(input_dim, hidden_size=64, num_layers=2, dropout=0.2)
-    forward(x) returns raw logits of shape (batch, 1)
-"""
+"""Feed-forward neural network for binary churn classification."""
 import torch.nn as nn
 
 
 class ChurnNet(nn.Module):
     def __init__(self, input_dim, hidden_size=64, num_layers=2, dropout=0.2):
         super().__init__()
-        raise NotImplementedError("TODO (Asjad)")
+        layers = []
+        width = input_dim
+        for _ in range(num_layers):
+            layers.extend([nn.Linear(width, hidden_size), nn.ReLU(), nn.Dropout(dropout)])
+            width = hidden_size
+        layers.append(nn.Linear(width, 1))
+        self.network = nn.Sequential(*layers)
 
     def forward(self, x):
-        raise NotImplementedError("TODO (Asjad)")
+        # Return logits, not probabilities, for BCEWithLogitsLoss.
+        return self.network(x)

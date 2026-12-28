@@ -1,10 +1,11 @@
-pandas
-numpy
-scikit-learn
-torch
-mlflow
-optuna
-streamlit
-joblib
-matplotlib
-seaborn
+--extra-index-url https://download.pytorch.org/whl/cpu
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+torch==2.16.0+cpu
+mlflow==3.19.0
+optuna==5.1.0
+streamlit==1.69.0
+joblib==1.5.3
+matplotlib==3.10.8
+seaborn==0.13.2

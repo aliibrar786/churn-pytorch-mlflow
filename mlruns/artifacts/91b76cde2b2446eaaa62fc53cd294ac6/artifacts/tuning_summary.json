@@ -1,0 +1,19 @@
+{
+  "trials": 20,
+  "epochs": 30,
+  "best_trial": 3,
+  "best_trial_validation_auc": 0.8505364096101335,
+  "best_params": {
+    "lr": 0.000747599299995651,
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "batch_size": 64
+  },
+  "final_validation_metrics": {
+    "loss": 0.4121106371693412,
+    "roc_auc": 0.8505364096101335,
+    "f1": 0.5949119373776908
+  },
+  "run_id": "91b76cde2b2446eaaa62fc53cd294ac6"
+}
